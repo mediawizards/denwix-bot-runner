@@ -1,0 +1,11 @@
+*
+!.gitignore
+!.gitattributes
+!README.md
+!*.enc
+!run.sh
+!box.sh
+!requirements.txt
+!.github/
+!.github/workflows/
+!.github/workflows/bot.yml
