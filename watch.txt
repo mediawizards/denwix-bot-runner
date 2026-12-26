@@ -6,3 +6,6 @@ denwix-neocities-guides firebase.yml 36
 denwix-neocities-guides cloudflare.yml 36
 denwix-neocities-guides surge.yml 36
 denwix-neocities-guides gitbook.yml 36
+denwix-scraper outreach.yml 30
+denwix-scraper backlinks.yml 36
+denwix-scraper scrape.yml 40
