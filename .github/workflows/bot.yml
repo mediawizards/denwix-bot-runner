@@ -8,12 +8,11 @@ on:
 permissions:
   contents: write   # saves the encrypted state
 
-concurrency:
-  group: bot
-  cancel-in-progress: false
-
 jobs:
   run:
+    concurrency:
+      group: bot
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
@@ -52,4 +51,29 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -q -m "Update state"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q && exit 0; sleep 5; done
+          exit 1
+
+  # GitHub's cron did not fire in this repository, so every run starts the next one itself. The environment
+  # "next-run" has a 25 minute wait timer: GitHub holds this job back, no runner is used while waiting.
+  # Only the newest run continues the chain, so an extra cron or manual run never makes a second one.
+  next:
+    needs: run
+    if: always()
+    environment: next-run
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          THIS: ${{ github.run_id }}
+        run: |
+          newest=""
+          for i in 1 2 3 4 5; do
+            newest=$(gh run list --workflow bot.yml -L 1 --json databaseId -q '.[0].databaseId') && [ -n "$newest" ] && break; sleep 10
+          done
+          if [ -n "$newest" ] && [ "$newest" != "$THIS" ]; then echo "A newer run continues the chain"; exit 0; fi
+          for i in 1 2 3 4 5; do gh workflow run bot.yml && exit 0; sleep 20; done
           exit 1
