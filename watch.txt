@@ -1,0 +1,3 @@
+# repo workflow-file max-hours-since-last-success
+denwix-bot-runner bot.yml 5
+denwix-pinterest-autopost autopost.yml 14

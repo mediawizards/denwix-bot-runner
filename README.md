@@ -8,3 +8,5 @@ Runs a Telegram advertising bot on GitHub Actions every 30 minutes.
 - `run.sh`, `box.sh` - run the bot, open and seal the encrypted files
 
 Secrets: `BOT_TOKEN`, `BUNDLE_KEY`.
+
+`watch.sh` checks every 3 hours that the workflows in `watch.txt` still succeed, and opens an issue if not.

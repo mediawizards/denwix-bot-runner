@@ -9,3 +9,6 @@
 !.github/
 !.github/workflows/
 !.github/workflows/bot.yml
+!watch.sh
+!watch.txt
+!.github/workflows/watch.yml
